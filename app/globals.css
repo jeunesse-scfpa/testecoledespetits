@@ -1,0 +1,496 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-sans: "Inter", "Avenir Next", "Segoe UI", sans-serif;
+  color: #27312f;
+  background: #fff8ec;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 4%, rgba(248, 230, 184, 0.62), transparent 28rem),
+    radial-gradient(circle at 92% 12%, rgba(220, 238, 242, 0.78), transparent 26rem),
+    linear-gradient(180deg, #fff8ec 0%, #ffffff 42%, #fff8ec 100%);
+}
+
+::selection {
+  background: #f8e6b8;
+  color: #23443c;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    letter-spacing: 0;
+  }
+
+  a,
+  button,
+  input,
+  textarea,
+  select {
+    @apply focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spruce;
+  }
+}
+
+@layer components {
+  .container-padded {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition:
+      opacity 700ms ease,
+      transform 700ms ease;
+  }
+
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hero-enter {
+    animation: hero-enter 760ms ease both;
+  }
+
+  .hero-enter-delay-1 {
+    animation-delay: 120ms;
+  }
+
+  .hero-enter-delay-2 {
+    animation-delay: 230ms;
+  }
+
+  .hero-enter-delay-3 {
+    animation-delay: 340ms;
+  }
+
+  .playful-shape {
+    position: absolute;
+    pointer-events: none;
+    opacity: 0.48;
+    filter: saturate(0.9);
+  }
+
+  .playful-shape-circle {
+    border-radius: 9999px;
+    background: #f8e6b8;
+  }
+
+  .playful-shape-flower {
+    width: 4.5rem;
+    height: 4.5rem;
+    background:
+      radial-gradient(circle at 50% 50%, #fff8ec 0 18%, transparent 19%),
+      radial-gradient(circle at 50% 16%, #dceef2 0 22%, transparent 23%),
+      radial-gradient(circle at 84% 50%, #f8e6b8 0 22%, transparent 23%),
+      radial-gradient(circle at 50% 84%, #f0b7a0 0 22%, transparent 23%),
+      radial-gradient(circle at 16% 50%, #b9d2be 0 22%, transparent 23%);
+  }
+
+  .playful-shape-block {
+    border-radius: 1.1rem;
+    background: #dceef2;
+    transform: rotate(-8deg);
+  }
+
+  .playful-shape-star {
+    width: 3.4rem;
+    height: 3.4rem;
+    background: #d99032;
+    clip-path: polygon(
+      50% 0%,
+      61% 34%,
+      98% 35%,
+      68% 56%,
+      79% 91%,
+      50% 70%,
+      21% 91%,
+      32% 56%,
+      2% 35%,
+      39% 34%
+    );
+  }
+
+  .home-content {
+    opacity: 1;
+    transform: translateY(0);
+    transition:
+      opacity 640ms ease,
+      transform 640ms ease,
+      filter 640ms ease;
+  }
+
+  .intro-playing .home-content {
+    opacity: 0.18;
+    transform: translateY(10px);
+    filter: saturate(0.88);
+  }
+
+  .intro-complete .home-content {
+    animation: home-settle 720ms ease both;
+  }
+
+  .welcome-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 90;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(248, 230, 184, 0.72), transparent 18rem),
+      radial-gradient(circle at 72% 18%, rgba(220, 238, 242, 0.82), transparent 20rem),
+      linear-gradient(180deg, #fff8ec 0%, #fffaf3 54%, #ffffff 100%);
+    animation: intro-backdrop-in 340ms ease both;
+  }
+
+  .welcome-intro--leaving {
+    animation: intro-backdrop-out 420ms ease forwards;
+  }
+
+  .welcome-intro__skip {
+    position: absolute;
+    right: 1rem;
+    top: 1rem;
+    z-index: 2;
+    border: 1px solid rgba(35, 68, 60, 0.16);
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.72);
+    color: #23443c;
+    font-size: 0.875rem;
+    font-weight: 800;
+    padding: 0.62rem 1rem;
+    transition:
+      background 220ms ease,
+      transform 220ms ease;
+  }
+
+  .welcome-intro__skip:hover {
+    background: #ffffff;
+    transform: translateY(-1px);
+  }
+
+  .welcome-intro__scene {
+    position: relative;
+    width: min(92vw, 48rem);
+    padding: clamp(1.4rem, 4vw, 2.4rem);
+  }
+
+  .welcome-intro__glow {
+    position: absolute;
+    inset: 7% 10% 16%;
+    border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.66);
+    box-shadow: 0 28px 90px rgba(36, 48, 44, 0.1);
+  }
+
+  .welcome-intro__illustration {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+
+  .welcome-intro__brand {
+    position: relative;
+    z-index: 1;
+    margin-top: -1rem;
+    text-align: center;
+    color: #1f3148;
+    opacity: 0;
+    transform: translateY(10px);
+    animation: intro-brand-in 620ms ease 1.35s forwards;
+  }
+
+  .welcome-intro__brand p {
+    font-size: clamp(2.1rem, 7vw, 4.4rem);
+    font-weight: 900;
+    line-height: 0.95;
+  }
+
+  .welcome-intro__brand span {
+    display: inline-flex;
+    margin-top: 0.85rem;
+    color: #df8f86;
+    font-size: clamp(0.8rem, 2.2vw, 1.05rem);
+    font-weight: 900;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  .intro-line,
+  .intro-ground,
+  .intro-grass,
+  .intro-hair,
+  .intro-flower path,
+  .intro-flower circle {
+    stroke: #1f3148;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .intro-line {
+    stroke-width: 6;
+  }
+
+  .intro-ground {
+    stroke: #7d9a83;
+    stroke-width: 4;
+  }
+
+  .intro-grass {
+    stroke: #7d9a83;
+    stroke-width: 3;
+  }
+
+  .intro-hair {
+    stroke-width: 6;
+  }
+
+  .intro-fill-navy {
+    fill: #20314a;
+  }
+
+  .intro-cheek {
+    fill: #df8f86;
+  }
+
+  .intro-hand {
+    fill: #fff8ec;
+    stroke: #1f3148;
+    stroke-width: 5;
+  }
+
+  .intro-child {
+    transform-box: fill-box;
+    transform-origin: 50% 86%;
+    animation: intro-child-float 1450ms ease-in-out infinite;
+  }
+
+  .intro-child--right {
+    animation-delay: 170ms;
+  }
+
+  .intro-child--left .intro-hand:last-of-type {
+    animation: intro-hand-lift-left 2100ms ease-in-out both;
+  }
+
+  .intro-child--right .intro-hand:first-of-type {
+    animation: intro-hand-lift-right 2100ms ease-in-out both;
+  }
+
+  .intro-ball {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: intro-ball-arc 2050ms cubic-bezier(0.43, 0, 0.2, 1) both;
+  }
+
+  .intro-arc {
+    stroke: #1f3148;
+    stroke-width: 4;
+    stroke-linecap: round;
+    opacity: 0;
+    stroke-dasharray: 12 18;
+    animation: intro-arc-in 780ms ease 410ms both;
+  }
+
+  .intro-arc--two {
+    animation-delay: 780ms;
+    opacity: 0.52;
+  }
+
+  .intro-flower path,
+  .intro-flower circle {
+    stroke-width: 4;
+  }
+
+  .intro-flower circle {
+    fill: #f0b7a0;
+  }
+
+  .intro-flower--right circle {
+    fill: #f8e6b8;
+  }
+
+  .intro-flower {
+    opacity: 0;
+    transform-box: fill-box;
+    transform-origin: bottom;
+    animation: intro-flower-in 620ms ease 960ms forwards;
+  }
+
+  .intro-flower--right {
+    animation-delay: 1120ms;
+  }
+}
+
+@keyframes hero-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes home-settle {
+  from {
+    opacity: 0.18;
+    transform: translateY(10px);
+    filter: saturate(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: saturate(1);
+  }
+}
+
+@keyframes intro-backdrop-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-backdrop-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes intro-brand-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-child-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(0.8deg);
+  }
+}
+
+@keyframes intro-hand-lift-left {
+  0%,
+  18% {
+    transform: translateY(0);
+  }
+  36%,
+  58% {
+    transform: translateY(-6px);
+  }
+  78%,
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-hand-lift-right {
+  0%,
+  32% {
+    transform: translateY(0);
+  }
+  54%,
+  76% {
+    transform: translateY(-6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-ball-arc {
+  0% {
+    transform: translate(238px, 180px) scale(0.92) rotate(-18deg);
+  }
+  30% {
+    transform: translate(346px, 83px) scale(1) rotate(80deg);
+  }
+  55% {
+    transform: translate(470px, 176px) scale(0.96) rotate(170deg);
+  }
+  72% {
+    transform: translate(361px, 96px) scale(1) rotate(250deg);
+  }
+  100% {
+    transform: translate(248px, 176px) scale(0.94) rotate(342deg);
+  }
+}
+
+@keyframes intro-arc-in {
+  0% {
+    opacity: 0;
+    stroke-dashoffset: 36;
+  }
+  45% {
+    opacity: 0.42;
+  }
+  100% {
+    opacity: 0;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes intro-flower-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 1ms !important;
+  }
+
+  .reveal,
+  .reveal.is-visible,
+  .hero-enter,
+  .home-content,
+  .intro-playing .home-content,
+  .intro-complete .home-content {
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}

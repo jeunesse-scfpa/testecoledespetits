@@ -1,16 +1,16 @@
+"use client";
+
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { PlayfulBackground } from "@/components/PlayfulBackground";
 import { ScrollReveal } from "@/components/ScrollReveal";
 import { Section } from "@/components/Section";
-import { eventHighlights, sponsorTypes } from "@/lib/site";
+import { useLanguage } from "@/lib/lang-context";
 import { CalendarDays, HeartHandshake, Sparkles } from "lucide-react";
 
-export const metadata = {
-  title: "Diamonds & Pearls"
-};
-
 export default function DiamondsPearlsPage() {
+  const { t } = useLanguage();
+
   return (
     <>
       <section className="relative overflow-hidden bg-cream py-14 sm:py-20">
@@ -18,28 +18,26 @@ export default function DiamondsPearlsPage() {
         <div className="container-padded relative z-10 grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
             <p className="hero-enter mb-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-spruce shadow-sm">
-              Signature annual fundraiser
+              {t.diamonds.badge}
             </p>
             <h1 className="hero-enter hero-enter-delay-1 text-4xl font-black leading-[1.06] text-spruce sm:text-5xl lg:text-6xl">
-              Diamonds & Pearls: A Night Out for the Girls
+              {t.diamonds.title}
             </h1>
             <p className="hero-enter hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-8 text-ink/74 sm:text-xl">
-              A highly anticipated annual ladies night fundraiser celebrating the women of our community while supporting early childhood education at L'École des Petits.
+              {t.diamonds.body}
             </p>
             <div className="hero-enter hero-enter-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button href="/contact">Contact us to learn more</Button>
-              <Button href="/sponsors-fundraising" variant="secondary">Support the Preschool</Button>
+              <Button href="/contact">{t.common.contactUs}</Button>
+              <Button href="/sponsors-fundraising" variant="secondary">{t.common.supportPreschool}</Button>
             </div>
           </div>
           <div className="hero-enter hero-enter-delay-2 rounded-[1.75rem] border border-spruce/10 bg-white p-6 shadow-soft">
             <div className="rounded-[1.4rem] bg-cream p-6">
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-clay">Event details</p>
-              <h2 className="mt-3 text-2xl font-black text-spruce">Date, location, ticket information, sponsorship opportunities, and event details will be announced soon.</h2>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-clay">{t.diamonds.detailsEyebrow}</p>
+              <h2 className="mt-3 text-2xl font-black text-spruce">{t.diamonds.detailsTitle}</h2>
               <div className="mt-6 grid gap-3">
-                {["Date to be confirmed", "Location to be confirmed", "Ticket price to be confirmed", "Sponsor names to be confirmed"].map((item) => (
-                  <p key={item} className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-ink/70">
-                    {item}
-                  </p>
+                {t.diamonds.detailItems.map((item) => (
+                  <p key={item} className="rounded-2xl bg-white px-4 py-3 text-sm font-bold text-ink/70">{item}</p>
                 ))}
               </div>
             </div>
@@ -47,39 +45,26 @@ export default function DiamondsPearlsPage() {
         </div>
       </section>
 
-      <Section
-        eyebrow="Why it matters"
-        title="An evening of connection, celebration, and support."
-        intro="Each year, Diamonds & Pearls brings our community together for an evening of connection, celebration, and support. Funds raised help strengthen the preschool experience for young learners and support the continued growth of bilingual early childhood education in Prince Albert."
-      >
+      <Section eyebrow={t.diamonds.whyEyebrow} title={t.diamonds.whyTitle} intro={t.diamonds.whyIntro}>
         <div className="grid gap-5 md:grid-cols-3">
-          <Card icon={Sparkles} title="Stronger learning spaces" description="Funds raised can support classroom resources, creative materials, enrichment opportunities, and special preschool experiences." />
-          <Card icon={HeartHandshake} title="Community connection" description="The event celebrates local women, families, businesses, and supporters who believe in early childhood education." />
-          <Card icon={CalendarDays} title="Annual momentum" description="As a signature fundraiser, Diamonds & Pearls helps create steady support for preschool priorities each year." />
+          <Card icon={Sparkles} title={t.diamonds.learningTitle} description={t.diamonds.learningDesc} />
+          <Card icon={HeartHandshake} title={t.diamonds.communityTitle} description={t.diamonds.communityDesc} />
+          <Card icon={CalendarDays} title={t.diamonds.momentumTitle} description={t.diamonds.momentumDesc} />
         </div>
       </Section>
 
-      <Section
-        eyebrow="Event highlights"
-        title="A polished night out with meaningful purpose"
-        intro="Exact event features will be confirmed closer to the event. These placeholders can be updated once the committee finalizes the schedule."
-        tinted
-      >
+      <Section eyebrow={t.diamonds.highlightsEyebrow} title={t.diamonds.highlightsTitle} intro={t.diamonds.highlightsIntro} tinted>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {eventHighlights.map((highlight) => (
-            <Card key={highlight.title} {...highlight} />
+          {t.eventHighlights.map((highlight, i) => (
+            <Card key={i} title={highlight.title} description={highlight.description} />
           ))}
         </div>
       </Section>
 
-      <Section
-        eyebrow="Sponsor and support"
-        title="Help make the evening possible"
-        intro="Sponsors, donors, volunteers, and attendees all play an important role in the success of Diamonds & Pearls and the preschool community it supports."
-      >
+      <Section eyebrow={t.diamonds.sponsorEyebrow} title={t.diamonds.sponsorTitle} intro={t.diamonds.sponsorIntro}>
         <div className="grid gap-5 md:grid-cols-3">
-          {sponsorTypes.map((type) => (
-            <Card key={type.title} {...type} />
+          {t.sponsorTypes.map((type, i) => (
+            <Card key={i} title={type.title} description={type.description} />
           ))}
         </div>
       </Section>
@@ -91,14 +76,12 @@ export default function DiamondsPearlsPage() {
               <PlayfulBackground variant="event" />
               <div className="relative grid gap-8 lg:grid-cols-[1fr_auto] lg:items-center">
                 <div>
-                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-butter">Event details coming soon</p>
-                  <h2 className="mt-3 text-3xl font-black sm:text-4xl">Contact us to learn more.</h2>
-                  <p className="mt-4 max-w-2xl leading-7 text-white/78">
-                    Date, location, ticket information, sponsorship opportunities, and event schedule details will be shared once confirmed.
-                  </p>
+                  <p className="text-sm font-bold uppercase tracking-[0.14em] text-butter">{t.diamonds.ctaBadge}</p>
+                  <h2 className="mt-3 text-3xl font-black sm:text-4xl">{t.diamonds.ctaTitle}</h2>
+                  <p className="mt-4 max-w-2xl leading-7 text-white/78">{t.diamonds.ctaBody}</p>
                 </div>
                 <Button href="/contact" className="bg-white text-spruce hover:bg-cream">
-                  Contact us to learn more
+                  {t.common.contactUs}
                 </Button>
               </div>
             </div>

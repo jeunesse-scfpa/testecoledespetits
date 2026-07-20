@@ -1,24 +1,20 @@
+"use client";
+
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
-import { programs } from "@/lib/site";
-
-export const metadata = {
-  title: "Programs & Fees"
-};
+import { useLanguage } from "@/lib/lang-context";
 
 export default function ProgramsFeesPage() {
+  const { t } = useLanguage();
+
   return (
     <>
-      <PageHeader
-        eyebrow="Programs & fees"
-        title="Preschool options for growing learners."
-        intro="Half-day and full-day options give families flexibility while children experience a play-based bilingual preschool program."
-      />
+      <PageHeader eyebrow={t.programsPage.eyebrow} title={t.programsPage.title} intro={t.programsPage.intro} />
       <Section>
         <div className="grid gap-6 lg:grid-cols-2">
-          {programs.map((program) => (
+          {t.programsList.map((program) => (
             <Card key={program.title} title={program.title} description={program.description} className="p-7">
               <p className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-clay">{program.eyebrow}</p>
               <ul className="grid gap-3">
@@ -30,14 +26,14 @@ export default function ProgramsFeesPage() {
           ))}
         </div>
       </Section>
-      <Section title="Fee information" intro="Current tuition, registration fees, subsidy notes, and payment policies should be reviewed and approved before publication." tinted>
+      <Section title={t.programsPage.feesTitle} intro={t.programsPage.feesIntro} tinted>
         <div className="grid gap-5 md:grid-cols-3">
-          <Card title="Monthly tuition" description="Placeholder for board-approved monthly rates by program option." />
-          <Card title="Registration fee" description="Placeholder for any non-refundable registration or materials fee." />
-          <Card title="Subsidy and receipts" description="Placeholder for subsidy guidance, tax receipt timing, and payment methods." />
+          <Card title={t.programsPage.tuitionTitle} description={t.programsPage.tuitionDesc} />
+          <Card title={t.programsPage.regFeeTitle} description={t.programsPage.regFeeDesc} />
+          <Card title={t.programsPage.subsidyTitle} description={t.programsPage.subsidyDesc} />
         </div>
         <div className="mt-8">
-          <Button href="/registration">Start Registration</Button>
+          <Button href="/registration">{t.common.startRegistration}</Button>
         </div>
       </Section>
     </>

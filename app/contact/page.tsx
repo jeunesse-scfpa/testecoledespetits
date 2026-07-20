@@ -1,21 +1,25 @@
+"use client";
+
 import { Button } from "@/components/Button";
 import { Card } from "@/components/Card";
 import { PageHeader } from "@/components/PageHeader";
 import { Section } from "@/components/Section";
-import { contactCards } from "@/lib/site";
-
-export const metadata = {
-  title: "Contact"
-};
+import { useLanguage } from "@/lib/lang-context";
+import { site } from "@/lib/site";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function ContactPage() {
+  const { t } = useLanguage();
+
+  const contactCards = [
+    { label: t.contact.phone, value: site.phone, href: `tel:${site.phone.replace(/\D/g, "")}`, icon: Phone },
+    { label: t.contact.email, value: site.email, href: `mailto:${site.email}`, icon: Mail },
+    { label: t.contact.address, value: site.address, href: "https://maps.google.com/?q=2051%2015th%20Avenue%20East%20Prince%20Albert%20SK", icon: MapPin },
+  ];
+
   return (
     <>
-      <PageHeader
-        eyebrow="Contact"
-        title="We'd be happy to hear from you."
-        intro="Reach out with questions about registration, program options, availability, sponsorship, or parent information."
-      />
+      <PageHeader eyebrow={t.contact.eyebrow} title={t.contact.title} intro={t.contact.intro} />
       <Section>
         <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr]">
           <div className="grid gap-4">
@@ -28,36 +32,35 @@ export default function ContactPage() {
           <form className="rounded-[1.5rem] border border-spruce/10 bg-white p-6 shadow-soft" aria-label="Contact form prototype">
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="grid gap-2 text-sm font-bold text-spruce">
-                Parent/guardian name
-                <input className="rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder="Your name" />
+                {t.contact.nameLabel}
+                <input className="rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder={t.contact.namePlaceholder} />
               </label>
               <label className="grid gap-2 text-sm font-bold text-spruce">
-                Email
+                {t.contact.emailLabel}
                 <input type="email" className="rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder="you@example.com" />
               </label>
               <label className="grid gap-2 text-sm font-bold text-spruce">
-                Phone
+                {t.contact.phoneLabel}
                 <input className="rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder="306-000-0000" />
               </label>
               <label className="grid gap-2 text-sm font-bold text-spruce">
-                Topic
+                {t.contact.topicLabel}
                 <select className="rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" defaultValue="">
-                  <option value="" disabled>Select a topic</option>
-                  <option>Registration</option>
-                  <option>Programs and fees</option>
-                  <option>Parent information</option>
-                  <option>Sponsorship</option>
+                  <option value="" disabled>{t.contact.topicPlaceholder}</option>
+                  {t.contact.topicOptions.map((opt) => (
+                    <option key={opt}>{opt}</option>
+                  ))}
                 </select>
               </label>
             </div>
             <label className="mt-5 grid gap-2 text-sm font-bold text-spruce">
-              Message
-              <textarea className="min-h-36 rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder="How can we help?" />
+              {t.contact.messageLabel}
+              <textarea className="min-h-36 rounded-2xl border border-spruce/15 bg-cream px-4 py-3 text-base font-medium text-ink" placeholder={t.contact.messagePlaceholder} />
             </label>
             <div className="mt-6">
-              <Button href="/contact">Send Message</Button>
+              <Button href="/contact">{t.common.sendMessage}</Button>
             </div>
-            <p className="mt-4 text-sm leading-6 text-ink/58">Prototype only: this form is not connected yet.</p>
+            <p className="mt-4 text-sm leading-6 text-ink/58">{t.contact.formNote}</p>
           </form>
         </div>
       </Section>

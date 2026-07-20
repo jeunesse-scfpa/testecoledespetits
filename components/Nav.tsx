@@ -2,16 +2,30 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Menu, X } from "lucide-react";
+import { ArrowRight, Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { clsx } from "clsx";
 import { Button } from "@/components/Button";
-import { navItems, site } from "@/lib/site";
+import { LangToggle } from "@/components/LangToggle";
+import { useLanguage } from "@/lib/lang-context";
+import { navItems } from "@/lib/site";
 
 export function Nav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const { t } = useLanguage();
+
+  const navLabels: Record<string, string> = {
+    "/": t.nav.home,
+    "/about": t.nav.about,
+    "/programs-fees": t.nav.programs,
+    "/registration": t.nav.registration,
+    "/parent-information": t.nav.parentInfo,
+    "/sponsors-fundraising": t.nav.sponsors,
+    "/diamonds-pearls": t.nav.diamonds,
+    "/contact": t.nav.contact,
+  };
 
   return (
     <header className="sticky top-0 z-50 border-b border-spruce/10 bg-cream/92 backdrop-blur">
@@ -28,8 +42,8 @@ export function Nav() {
             />
           </span>
           <span className="leading-tight">
-            <span className="block text-base font-black text-spruce sm:text-lg">{site.name}</span>
-            <span className="block text-xs font-semibold text-ink/62">Bilingual Preschool</span>
+            <span className="block text-base font-black text-spruce sm:text-lg">{t.common.siteName}</span>
+            <span className="block text-xs font-semibold text-ink/62">{t.nav.subtitle}</span>
           </span>
         </Link>
 
@@ -43,26 +57,30 @@ export function Nav() {
                 pathname === item.href ? "bg-white text-spruce shadow-sm" : "text-ink/72"
               )}
             >
-              {item.label}
+              {navLabels[item.href] ?? item.label}
             </Link>
           ))}
         </div>
 
-        <div className="hidden lg:block">
+        <div className="hidden items-center gap-3 lg:flex">
+          <LangToggle />
           <Button href="/registration" className="min-h-11 px-5 py-2">
-            Register
+            {t.nav.register}
           </Button>
         </div>
 
-        <button
-          className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spruce/15 bg-white text-spruce lg:hidden"
-          type="button"
-          aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
+        <div className="flex items-center gap-2 lg:hidden">
+          <LangToggle />
+          <button
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spruce/15 bg-white text-spruce"
+            type="button"
+            aria-expanded={open}
+            aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
+        </div>
       </nav>
 
       {open && (
@@ -78,9 +96,19 @@ export function Nav() {
                   pathname === item.href ? "bg-white text-spruce" : "text-ink/76"
                 )}
               >
-                {item.label}
+                {navLabels[item.href] ?? item.label}
               </Link>
             ))}
+            <div className="mt-2 border-t border-spruce/10 pt-4">
+              <Link
+                href="/registration"
+                onClick={() => setOpen(false)}
+                className="group inline-flex w-full min-h-12 items-center justify-center gap-2 rounded-full bg-spruce px-6 py-3 text-sm font-bold text-white shadow-soft transition duration-300 ease-out hover:-translate-y-1 hover:bg-ink"
+              >
+                {t.nav.register}
+                <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         </div>
       )}

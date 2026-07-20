@@ -1,3 +1,5 @@
+"use client";
+
 import { Card } from "@/components/Card";
 import { Button } from "@/components/Button";
 import { CTA } from "@/components/CTA";
@@ -5,9 +7,20 @@ import { HomeWelcomeIntro } from "@/components/HomeWelcomeIntro";
 import { PlaceholderImage } from "@/components/PlaceholderImage";
 import { PlayfulBackground } from "@/components/PlayfulBackground";
 import { Section } from "@/components/Section";
-import { programs, reasons, resources, site, sponsorTypes } from "@/lib/site";
+import { useLanguage } from "@/lib/lang-context";
+import { resources } from "@/lib/site";
+import {
+  BookOpen,
+  CalendarDays,
+  FileText,
+  Mail,
+} from "lucide-react";
+
+const resourceIcons = [FileText, CalendarDays, BookOpen, Mail];
 
 export default function Home() {
+  const { t } = useLanguage();
+
   return (
     <>
       <HomeWelcomeIntro />
@@ -17,17 +30,17 @@ export default function Home() {
           <div className="container-padded relative z-10 grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
             <div>
               <p className="hero-enter mb-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-spruce shadow-sm">
-                {site.ages} • Prince Albert, Saskatchewan
+                {t.home.heroBadge}
               </p>
               <h1 className="hero-enter hero-enter-delay-1 text-4xl font-black leading-[1.06] text-spruce sm:text-5xl lg:text-6xl">
-                English-French Bilingual Preschool in Prince Albert
+                {t.home.heroTitle}
               </h1>
               <p className="hero-enter hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-8 text-ink/74 sm:text-xl">
-                L'École des Petits helps children ages 3-5 grow through play, language, creativity, and community in a warm preschool setting.
+                {t.home.heroBody}
               </p>
               <div className="hero-enter hero-enter-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="/registration">Register Now</Button>
-                <Button href="/programs-fees" variant="secondary">View Programs & Fees</Button>
+                <Button href="/registration">{t.common.registerNow}</Button>
+                <Button href="/programs-fees" variant="secondary">{t.common.viewPrograms}</Button>
               </div>
             </div>
             <div className="hero-enter hero-enter-delay-2 relative">
@@ -36,26 +49,17 @@ export default function Home() {
           </div>
         </section>
 
-        <Section
-          eyebrow="Why choose us"
-          title="Why Choose L'École des Petits?"
-          intro="Families choose the preschool for a balanced early-learning experience: bilingual exposure, gentle routines, and meaningful play."
-        >
+        <Section eyebrow={t.home.whyEyebrow} title={t.home.whyTitle} intro={t.home.whyIntro}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {reasons.map((reason) => (
-              <Card key={reason.title} {...reason} />
+            {t.reasons.map((reason, i) => (
+              <Card key={i} title={reason.title} description={reason.description} />
             ))}
           </div>
         </Section>
 
-        <Section
-          eyebrow="Programs"
-          title="Programs at a glance"
-          intro="Flexible preschool options are designed to support children as they build confidence, friendships, and readiness for the next step."
-          tinted
-        >
+        <Section eyebrow={t.home.programsEyebrow} title={t.home.programsTitle} intro={t.home.programsIntro} tinted>
           <div className="grid gap-6 lg:grid-cols-2">
-            {programs.map((program) => (
+            {t.programsList.map((program) => (
               <Card key={program.title} title={program.title} description={program.description} className="p-7">
                 <p className="mb-4 text-sm font-bold uppercase tracking-[0.14em] text-clay">{program.eyebrow}</p>
                 <ul className="grid gap-3 sm:grid-cols-2">
@@ -70,50 +74,39 @@ export default function Home() {
           </div>
         </Section>
 
-        <Section
-          eyebrow="Parent resources"
-          title="Helpful links for families"
-          intro="Quick access to the information families ask for most often. Final files can be connected once board-approved documents are ready."
-        >
+        <Section eyebrow={t.home.resourcesEyebrow} title={t.home.resourcesTitle} intro={t.home.resourcesIntro}>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {resources.map((resource) => (
-              <a key={resource.title} href={resource.href} className="block">
-                <Card {...resource} className="h-full transition hover:-translate-y-1 hover:border-spruce/20" />
+            {t.resources.map((resource, i) => (
+              <a key={i} href={resources[i]?.href ?? "#"} className="block">
+                <Card
+                  title={resource.title}
+                  description={resource.description}
+                  icon={resourceIcons[i]}
+                  className="h-full transition hover:-translate-y-1 hover:border-spruce/20"
+                />
               </a>
             ))}
           </div>
         </Section>
 
-        <Section
-          eyebrow="Signature fundraiser"
-          title="Diamonds & Pearls: A Night Out for the Girls"
-          intro="A highly anticipated annual ladies night fundraiser celebrating the women of our community while supporting early childhood education at L'École des Petits."
-          tinted
-        >
+        <Section eyebrow={t.home.fundraiserEyebrow} title={t.home.fundraiserTitle} intro={t.home.fundraiserBody} tinted>
           <div className="grid gap-8 rounded-[1.6rem] border border-spruce/10 bg-white p-6 shadow-soft lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:p-8">
             <PlaceholderImage label="Event photo placeholder" className="min-h-72" />
             <div>
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-clay">Community • Celebration • Support</p>
-              <h3 className="mt-3 text-2xl font-black text-spruce sm:text-3xl">The preschool's signature annual fundraiser</h3>
-              <p className="mt-4 leading-8 text-ink/72">
-                Each year, Diamonds & Pearls brings people together for an evening of connection and support. Funds raised help strengthen the preschool experience for young learners and support the continued growth of bilingual early childhood education in Prince Albert.
-              </p>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-clay">{t.home.fundraiserTag}</p>
+              <h3 className="mt-3 text-2xl font-black text-spruce sm:text-3xl">{t.home.fundraiserH3}</h3>
+              <p className="mt-4 leading-8 text-ink/72">{t.home.fundraiserP}</p>
               <div className="mt-6">
-                <Button href="/diamonds-pearls">Explore Diamonds & Pearls</Button>
+                <Button href="/diamonds-pearls">{t.common.exploreEvent}</Button>
               </div>
             </div>
           </div>
         </Section>
 
-        <Section
-          eyebrow="Community"
-          title="Supported by families, sponsors, and local partners"
-          intro="The preschool community is strengthened by volunteers, fundraising, and local support."
-          tinted
-        >
+        <Section eyebrow={t.home.communityEyebrow} title={t.home.communityTitle} intro={t.home.communityIntro} tinted>
           <div className="grid gap-5 md:grid-cols-3">
-            {sponsorTypes.map((type) => (
-              <Card key={type.title} {...type} />
+            {t.sponsorTypes.map((type, i) => (
+              <Card key={i} title={type.title} description={type.description} />
             ))}
           </div>
         </Section>

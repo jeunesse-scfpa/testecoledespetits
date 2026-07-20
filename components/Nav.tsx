@@ -29,21 +29,19 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-spruce/10 bg-cream/92 backdrop-blur">
-      <nav className="container-padded flex min-h-20 items-center justify-between gap-4" aria-label="Main navigation">
-        <Link href="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-spruce/10 transition group-hover:-translate-y-0.5 group-hover:shadow-md">
-            <Image
-              src="/lecole-des-petits-logo.png"
-              alt="L'École des Petits Prince Albert logo"
-              width={96}
-              height={96}
-              priority
-              className="h-full w-full object-cover"
-            />
-          </span>
+      <nav className="container-padded flex min-h-24 items-center justify-between gap-4" aria-label="Main navigation">
+        <Link href="/" className="group flex items-center gap-3 transition hover:-translate-y-0.5" onClick={() => setOpen(false)}>
+          <Image
+            src="/lecole-des-petits-logo.png"
+            alt="L'École des Petits Prince Albert logo"
+            width={220}
+            height={220}
+            priority
+            className="h-16 w-16 object-contain drop-shadow-sm transition group-hover:drop-shadow-md sm:h-20 sm:w-20"
+          />
           <span className="leading-tight">
-            <span className="block text-base font-black text-spruce sm:text-lg">{t.common.siteName}</span>
-            <span className="block text-xs font-semibold text-ink/62">{t.nav.subtitle}</span>
+            <span className="block text-lg font-black text-spruce sm:text-xl">{t.common.siteName}</span>
+            <span className="block text-xs font-semibold text-ink/62 sm:text-sm">{t.nav.subtitle}</span>
           </span>
         </Link>
 

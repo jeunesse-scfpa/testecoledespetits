@@ -25,26 +25,21 @@ export default function Home() {
     <>
       <HomeWelcomeIntro />
       <div className="home-content">
-        <section className="relative overflow-hidden bg-cream py-12 sm:py-16 lg:py-20">
+        <section className="relative overflow-hidden bg-cream py-24 sm:py-32 lg:py-40">
           <PlayfulBackground variant="hero" />
-          <div className="container-padded relative z-10 grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr]">
-            <div>
-              <p className="hero-enter mb-4 inline-flex rounded-full bg-white px-4 py-2 text-sm font-bold text-spruce shadow-sm">
-                {t.home.heroBadge}
-              </p>
-              <h1 className="hero-enter hero-enter-delay-1 text-4xl font-black leading-[1.06] text-spruce sm:text-5xl lg:text-6xl">
-                {t.home.heroTitle}
-              </h1>
-              <p className="hero-enter hero-enter-delay-2 mt-6 max-w-2xl text-lg leading-8 text-ink/74 sm:text-xl">
-                {t.home.heroBody}
-              </p>
-              <div className="hero-enter hero-enter-delay-3 mt-8 flex flex-col gap-3 sm:flex-row">
-                <Button href="/registration">{t.common.registerNow}</Button>
-                <Button href="/programs-fees" variant="secondary">{t.common.viewPrograms}</Button>
-              </div>
-            </div>
-            <div className="hero-enter hero-enter-delay-2 relative">
-              <PlaceholderImage label="Preschool photo placeholder" />
+          <div className="container-padded relative z-10 mx-auto max-w-5xl text-center">
+            <p className="hero-enter mb-8 inline-flex rounded-full bg-white px-5 py-2.5 text-sm font-bold text-spruce shadow-sm">
+              {t.home.heroBadge}
+            </p>
+            <h1 className="hero-enter hero-enter-delay-1 whitespace-pre-line text-5xl font-black leading-[1.04] text-spruce sm:text-6xl lg:text-7xl xl:text-8xl">
+              {t.home.heroTitle}
+            </h1>
+            <p className="hero-enter hero-enter-delay-2 mx-auto mt-8 max-w-2xl text-lg leading-8 text-ink/70 sm:text-xl">
+              {t.home.heroBody}
+            </p>
+            <div className="hero-enter hero-enter-delay-3 mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+              <Button href="/registration">{t.common.registerNow}</Button>
+              <Button href="/programs-fees" variant="secondary">{t.common.viewPrograms}</Button>
             </div>
           </div>
         </section>

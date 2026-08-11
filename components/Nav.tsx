@@ -29,30 +29,37 @@ export function Nav() {
 
   return (
     <header className="sticky top-0 z-50 border-b border-spruce/10 bg-cream/92 backdrop-blur">
-      <nav className="container-padded flex min-h-24 items-center justify-between gap-4" aria-label="Main navigation">
-        <Link href="/" className="group flex items-center gap-3 transition hover:-translate-y-0.5" onClick={() => setOpen(false)}>
+      {/* ── Desktop: 3-column grid ── */}
+      <nav
+        className="container-padded hidden min-h-24 items-center gap-6 lg:grid"
+        style={{ gridTemplateColumns: "auto 1fr auto" }}
+        aria-label="Main navigation"
+      >
+        {/* Left — logo */}
+        <Link href="/" className="group flex items-center gap-3 transition hover:-translate-y-0.5">
           <Image
             src="/lecole-des-petits-logo.png"
             alt="L'École des Petits Prince Albert logo"
             width={220}
             height={220}
             priority
-            className="h-16 w-16 object-contain drop-shadow-sm transition group-hover:drop-shadow-md sm:h-20 sm:w-20"
+            className="h-20 w-20 object-contain drop-shadow-sm transition group-hover:drop-shadow-md"
           />
           <span className="leading-tight">
-            <span className="block text-lg font-black text-spruce sm:text-xl">{t.common.siteName}</span>
-            <span className="block text-xs font-semibold text-ink/62 sm:text-sm">{t.nav.subtitle}</span>
+            <span className="block text-xl font-black text-spruce">{t.common.siteName}</span>
+            <span className="block text-sm font-semibold text-ink/58">{t.nav.subtitle}</span>
           </span>
         </Link>
 
-        <div className="hidden items-center gap-1 lg:flex">
+        {/* Center — nav links */}
+        <div className="flex items-center justify-center gap-0.5">
           {navItems.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               className={clsx(
                 "rounded-full px-3 py-2 text-sm font-bold transition hover:bg-white hover:text-spruce",
-                pathname === item.href ? "bg-white text-spruce shadow-sm" : "text-ink/72"
+                pathname === item.href ? "bg-white text-spruce shadow-sm" : "text-ink/64"
               )}
             >
               {navLabels[item.href] ?? item.label}
@@ -60,27 +67,47 @@ export function Nav() {
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 lg:flex">
+        {/* Right — lang toggle + CTA */}
+        <div className="flex items-center gap-3">
           <LangToggle />
           <Button href="/registration" className="min-h-11 px-5 py-2">
             {t.nav.register}
           </Button>
         </div>
+      </nav>
 
-        <div className="flex items-center gap-2 lg:hidden">
+      {/* ── Mobile: flex row ── */}
+      <div className="container-padded flex min-h-20 items-center justify-between gap-3 lg:hidden">
+        <Link href="/" className="group flex items-center gap-2.5 transition hover:-translate-y-0.5" onClick={() => setOpen(false)}>
+          <Image
+            src="/lecole-des-petits-logo.png"
+            alt="L'École des Petits Prince Albert logo"
+            width={220}
+            height={220}
+            priority
+            className="h-14 w-14 object-contain drop-shadow-sm"
+          />
+          <span className="leading-tight">
+            <span className="block text-base font-black text-spruce">{t.common.siteName}</span>
+            <span className="block text-xs font-semibold text-ink/58">{t.nav.subtitle}</span>
+          </span>
+        </Link>
+
+        <div className="flex items-center gap-2">
           <LangToggle />
           <button
             className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-spruce/15 bg-white text-spruce"
             type="button"
             aria-expanded={open}
             aria-label={open ? t.nav.closeMenu : t.nav.openMenu}
-            onClick={() => setOpen((value) => !value)}
+            onClick={() => setOpen((v) => !v)}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
         </div>
-      </nav>
+      </div>
 
+      {/* ── Mobile menu ── */}
       {open && (
         <div className="border-t border-spruce/10 bg-cream lg:hidden">
           <div className="container-padded grid gap-2 py-4">

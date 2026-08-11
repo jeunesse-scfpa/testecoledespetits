@@ -33,7 +33,7 @@ const en = {
   },
   home: {
     heroBadge: "Ages 3-5 • Prince Albert, Saskatchewan",
-    heroTitle: "English-French Bilingual Preschool in Prince Albert",
+    heroTitle: "English-French\nBilingual Preschool\nin Prince Albert.",
     heroBody:
       "L'École des Petits helps children ages 3-5 grow through play, language, creativity, and community in a warm preschool setting.",
     whyEyebrow: "Why choose us",
@@ -350,7 +350,7 @@ const fr: Translation = {
   },
   home: {
     heroBadge: "3-5 ans • Prince Albert, Saskatchewan",
-    heroTitle: "École maternelle bilingue anglais-français à Prince Albert",
+    heroTitle: "École maternelle\nbilingue anglais-français\nà Prince Albert.",
     heroBody:
       "L'École des Petits aide les enfants de 3 à 5 ans à s'épanouir par le jeu, le langage, la créativité et la communauté dans un milieu préscolaire chaleureux.",
     whyEyebrow: "Pourquoi nous choisir",

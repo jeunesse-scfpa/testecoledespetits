@@ -4,8 +4,8 @@
 
 :root {
   --font-sans: "Inter", "Avenir Next", "Segoe UI", sans-serif;
-  color: #27312f;
-  background: #fff8ec;
+  color: #1a2540;
+  background: #fdf8f0;
 }
 
 html {
@@ -15,14 +15,14 @@ html {
 body {
   min-height: 100vh;
   background:
-    radial-gradient(circle at 8% 4%, rgba(248, 230, 184, 0.62), transparent 28rem),
-    radial-gradient(circle at 92% 12%, rgba(220, 238, 242, 0.78), transparent 26rem),
-    linear-gradient(180deg, #fff8ec 0%, #ffffff 42%, #fff8ec 100%);
+    radial-gradient(circle at 8% 4%, rgba(230, 180, 48, 0.14), transparent 28rem),
+    radial-gradient(circle at 92% 12%, rgba(106, 170, 85, 0.13), transparent 26rem),
+    linear-gradient(180deg, #fdf8f0 0%, #ffffff 42%, #fdf8f0 100%);
 }
 
 ::selection {
-  background: #f8e6b8;
-  color: #23443c;
+  background: #f5e9cf;
+  color: #1d2d48;
 }
 
 @layer base {
@@ -84,30 +84,30 @@ body {
 
   .playful-shape-circle {
     border-radius: 9999px;
-    background: #f8e6b8;
+    background: #f5e9cf;
   }
 
   .playful-shape-flower {
     width: 4.5rem;
     height: 4.5rem;
     background:
-      radial-gradient(circle at 50% 50%, #fff8ec 0 18%, transparent 19%),
-      radial-gradient(circle at 50% 16%, #dceef2 0 22%, transparent 23%),
-      radial-gradient(circle at 84% 50%, #f8e6b8 0 22%, transparent 23%),
-      radial-gradient(circle at 50% 84%, #f0b7a0 0 22%, transparent 23%),
-      radial-gradient(circle at 16% 50%, #b9d2be 0 22%, transparent 23%);
+      radial-gradient(circle at 50% 50%, #fdf8f0 0 18%, transparent 19%),
+      radial-gradient(circle at 50% 16%, #e5f3e1 0 22%, transparent 23%),
+      radial-gradient(circle at 84% 50%, #f5e9cf 0 22%, transparent 23%),
+      radial-gradient(circle at 50% 84%, #e07348 0 22%, transparent 23%),
+      radial-gradient(circle at 16% 50%, #6aaa55 0 22%, transparent 23%);
   }
 
   .playful-shape-block {
     border-radius: 1.1rem;
-    background: #dceef2;
+    background: #e5f3e1;
     transform: rotate(-8deg);
   }
 
   .playful-shape-star {
     width: 3.4rem;
     height: 3.4rem;
-    background: #d99032;
+    background: #e6b430;
     clip-path: polygon(
       50% 0%,
       61% 34%,
@@ -149,9 +149,9 @@ body {
     place-items: center;
     overflow: hidden;
     background:
-      radial-gradient(circle at 30% 20%, rgba(248, 230, 184, 0.72), transparent 18rem),
-      radial-gradient(circle at 72% 18%, rgba(220, 238, 242, 0.82), transparent 20rem),
-      linear-gradient(180deg, #fff8ec 0%, #fffaf3 54%, #ffffff 100%);
+      radial-gradient(circle at 30% 20%, rgba(230, 180, 48, 0.20), transparent 18rem),
+      radial-gradient(circle at 72% 18%, rgba(106, 170, 85, 0.18), transparent 20rem),
+      linear-gradient(180deg, #fdf8f0 0%, #fffcf5 54%, #ffffff 100%);
     animation: intro-backdrop-in 340ms ease both;
   }
 
@@ -164,10 +164,10 @@ body {
     right: 1rem;
     top: 1rem;
     z-index: 2;
-    border: 1px solid rgba(35, 68, 60, 0.16);
+    border: 1px solid rgba(29, 45, 72, 0.16);
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.72);
-    color: #23443c;
+    color: #1d2d48;
     font-size: 0.875rem;
     font-weight: 800;
     padding: 0.62rem 1rem;
@@ -192,7 +192,7 @@ body {
     inset: 7% 10% 16%;
     border-radius: 9999px;
     background: rgba(255, 255, 255, 0.66);
-    box-shadow: 0 28px 90px rgba(36, 48, 44, 0.1);
+    box-shadow: 0 28px 90px rgba(29, 45, 72, 0.10);
   }
 
   .welcome-intro__illustration {
@@ -208,7 +208,7 @@ body {
     z-index: 1;
     margin-top: -1rem;
     text-align: center;
-    color: #1f3148;
+    color: #1d2d48;
     opacity: 0;
     transform: translateY(10px);
     animation: intro-brand-in 620ms ease 1.35s forwards;
@@ -223,7 +223,7 @@ body {
   .welcome-intro__brand span {
     display: inline-flex;
     margin-top: 0.85rem;
-    color: #df8f86;
+    color: #e07348;
     font-size: clamp(0.8rem, 2.2vw, 1.05rem);
     font-weight: 900;
     letter-spacing: 0.22em;
@@ -236,7 +236,7 @@ body {
   .intro-hair,
   .intro-flower path,
   .intro-flower circle {
-    stroke: #1f3148;
+    stroke: #1d2d48;
     stroke-linecap: round;
     stroke-linejoin: round;
   }
@@ -246,12 +246,12 @@ body {
   }
 
   .intro-ground {
-    stroke: #7d9a83;
+    stroke: #6aaa55;
     stroke-width: 4;
   }
 
   .intro-grass {
-    stroke: #7d9a83;
+    stroke: #6aaa55;
     stroke-width: 3;
   }
 
@@ -260,16 +260,16 @@ body {
   }
 
   .intro-fill-navy {
-    fill: #20314a;
+    fill: #1d2d48;
   }
 
   .intro-cheek {
-    fill: #df8f86;
+    fill: #e07348;
   }
 
   .intro-hand {
-    fill: #fff8ec;
-    stroke: #1f3148;
+    fill: #fdf8f0;
+    stroke: #1d2d48;
     stroke-width: 5;
   }
 
@@ -298,7 +298,7 @@ body {
   }
 
   .intro-arc {
-    stroke: #1f3148;
+    stroke: #1d2d48;
     stroke-width: 4;
     stroke-linecap: round;
     opacity: 0;
@@ -317,11 +317,11 @@ body {
   }
 
   .intro-flower circle {
-    fill: #f0b7a0;
+    fill: #e07348;
   }
 
   .intro-flower--right circle {
-    fill: #f8e6b8;
+    fill: #e6b430;
   }
 
   .intro-flower {
